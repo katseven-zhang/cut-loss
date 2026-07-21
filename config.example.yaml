@@ -18,16 +18,80 @@ data_source:
 # 评分规则当前固定在 stock-quant-validation/scripts/main.py，
 # 技术 40 + 资金 35 + 估值 25；指标覆盖率不足 80% 时输出 NA。
 
+# ============================================================
 # LLM 研报生成（AI 复盘解读 + 重大事件溯源）
-# MiniMax M3 · OpenAI 兼容协议
-# 国内用户用 api.minimaxi.com，国际用户用 api.minimax.io
-# key 获取：https://platform.minimaxi.com/ → Token Plan → 订阅 Key（sk-cp- 前缀）
-# 留空则跳过所有 AI 板块，基础数据报告不受影响。
+#
+# 本工具实测对接以下 5 个 OpenAI 兼容协议的服务，任选其一。
+# 切换方法：把当前 llm 块整段注释掉，把要用的方案 llm 块取消注释。
+# 字段含义通用：base_url / model / api_key / temperature / max_tokens / timeout / proxy
+# key 留空 → 跳过所有 AI 板块，基础数据报告不受影响。
+# ============================================================
+
+# ===== 当前默认：MiniMax M3（国内）=====
+# 性价比：综合写作质量最佳，已验证对接通过。
+# Key 获取：https://platform.minimaxi.com/ → Token Plan → 订阅 Key（sk-cp- 前缀）
+# 国际用户备用地址：https://api.minimax.io/v1
 llm:
   base_url: "https://api.minimaxi.com/v1"
   model: "MiniMax-M3"
   api_key: ""                # ← 在这里填你的 key
-  temperature: 0.3           # 研报生成用低温度保证稳定
-  max_tokens: 8000           # M3 支持长输出，一份全量研报约需 4-8k
-  timeout: 120               # M3 长上下文响应较慢，给足超时
-  proxy: ""                  # 如需代理填 http://127.0.0.1:7890
+  temperature: 0.3
+  max_tokens: 8000
+  timeout: 120
+  proxy: ""
+
+# ===== 备选 1：DeepSeek V4 Flash =====
+# 性价比：极便宜（$0.14/1M input + $0.28/1M output），1M 超长上下文。
+# 写作质量略低于 M3，但事件筛选取向够用。
+# Key 获取：https://platform.deepseek.com → API Keys（sk- 前缀）
+# 用法：把上面的 llm 块整段注释，再把下面这段取消注释。
+# llm:
+#   base_url: "https://api.deepseek.com"
+#   model: "deepseek-v4-flash"
+#   api_key: ""
+#   temperature: 0.3
+#   max_tokens: 8000
+#   timeout: 120
+#   proxy: ""
+
+# ===== 备选 2：DeepSeek V4 Pro =====
+# 性价比：比 Flash 贵约 3 倍（$0.435/1M input），质量接近闭源顶级。
+# 适合预算充裕、要最强写作质量的场景。
+# Key 获取：同上，复用 DeepSeek Key
+# llm:
+#   base_url: "https://api.deepseek.com"
+#   model: "deepseek-v4-pro"
+#   api_key: ""
+#   temperature: 0.3
+#   max_tokens: 8000
+#   timeout: 120
+#   proxy: ""
+
+# ===== 备选 3：小米 MiMo（按量付费）=====
+# 性价比：国内 + 小米生态，价格中等，V2.5 系列。
+# Key 获取：https://platform.xiaomimimo.com → API Keys（sk- 前缀）
+# llm:
+#   base_url: "https://api.xiaomimimo.com/v1"
+#   model: "mimo-v2.5-flash"
+#   api_key: ""
+#   temperature: 0.3
+#   max_tokens: 8000
+#   timeout: 120
+#   proxy: ""
+
+# ===== 备选 4：小米 MiMo（Token Plan 订阅）=====
+# 性价比：包月/包年订阅，高用量性价比显著优于按量付费。
+# Key 获取：订阅 https://platform.xiaomimimo.com → Token Plan → 专属 Key（tp- 前缀）
+# 与按量付费 Key（sk-）相互独立，不可混用。
+# 集群地址（按你的账户所在区域选一个）：
+#   中国：   https://token-plan-cn.xiaomimimo.com/v1
+#   新加坡： https://token-plan-sgp.xiaomimimo.com/v1
+#   欧洲：   https://token-plan-ams.xiaomimimo.com/v1
+# llm:
+#   base_url: "https://token-plan-cn.xiaomimimo.com/v1"
+#   model: "mimo-v2.5-pro"
+#   api_key: ""
+#   temperature: 0.3
+#   max_tokens: 8000
+#   timeout: 120
+#   proxy: ""
