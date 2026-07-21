@@ -1,0 +1,33 @@
+# A 股研究台配置模板。
+# 复制本文件为 config.yaml 并按需填写。
+# 实际 config.yaml 在 .gitignore 中，不会被推到 GitHub。
+
+project:
+  name: "A股研究台"
+  version: "2.0"
+  root: "."
+
+report:
+  output_dir: "reports"
+
+data_source:
+  primary: "ashare"
+  ashare_path: "vendor\\ashare-analysis\\scripts"
+  note: "公开接口；行情回退腾讯/新浪，K线回退腾讯/新浪/搜狐，资金流回退新浪"
+
+# 评分规则当前固定在 stock-quant-validation/scripts/main.py，
+# 技术 40 + 资金 35 + 估值 25；指标覆盖率不足 80% 时输出 NA。
+
+# LLM 研报生成（AI 复盘解读 + 重大事件溯源）
+# MiniMax M3 · OpenAI 兼容协议
+# 国内用户用 api.minimaxi.com，国际用户用 api.minimax.io
+# key 获取：https://platform.minimaxi.com/ → Token Plan → 订阅 Key（sk-cp- 前缀）
+# 留空则跳过所有 AI 板块，基础数据报告不受影响。
+llm:
+  base_url: "https://api.minimaxi.com/v1"
+  model: "MiniMax-M3"
+  api_key: ""                # ← 在这里填你的 key
+  temperature: 0.3           # 研报生成用低温度保证稳定
+  max_tokens: 8000           # M3 支持长输出，一份全量研报约需 4-8k
+  timeout: 120               # M3 长上下文响应较慢，给足超时
+  proxy: ""                  # 如需代理填 http://127.0.0.1:7890

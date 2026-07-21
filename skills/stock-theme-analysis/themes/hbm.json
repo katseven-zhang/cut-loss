@@ -1,0 +1,137 @@
+{
+  "theme": {
+    "name": "HBM 高带宽内存",
+    "subtitle": "AI 算力 · 先进封装 · 上游瓶颈",
+    "description": "HBM 是 AI 芯片的'高速血管'，全球仅 SK 海力士/三星/美光能制造。A 股受益逻辑在封测代工、核心材料、专用设备。",
+    "data_cutoff": "2026-06-12",
+    "category": "Bottleneck（瓶颈）",
+    "demand_source": "商业（超大规模云厂商 Capex）",
+    "market_capex": "三家原厂 2026 合计 HBM 相关资本开支超 500 亿美元"
+  },
+  "chain": [
+    {"layer": "下游对照", "items": ["NVDA GPU", "AMD MI300", "Google TPU", "华为昇腾"], "note": "非 A 股直接受益"},
+    {"layer": "中游系统", "items": ["SK 海力士 HBM3E/4", "三星 HBM", "美光 HBM"], "note": "三巨头垄断，A 股无直接标的"},
+    {"layer": "中游器件", "items": [
+      {"name": "HBM 接口芯片", "bottleneck": false},
+      {"name": "TSV 中介层", "bottleneck": false},
+      {"name": "先进封装代工", "bottleneck": true},
+      {"name": "ABF 载板", "bottleneck": false}
+    ]},
+    {"layer": "上游设备", "items": [
+      {"name": "TSV 刻蚀设备", "bottleneck": true},
+      {"name": "HBM 检测设备", "bottleneck": true},
+      {"name": "键合设备", "bottleneck": false},
+      {"name": "CVD/PVD", "bottleneck": false}
+    ]},
+    {"layer": "上游材料/代工", "items": [
+      {"name": "前驱体材料", "bottleneck": true},
+      {"name": "GMC 环氧塑封料", "bottleneck": false},
+      {"name": "ABF 基板材料", "bottleneck": false},
+      {"name": "Low-α 球形氧化铝", "bottleneck": false}
+    ]}
+  ],
+  "candidates": [
+    {
+      "code": "002409", "name": "雅克科技", "sector": "前驱体之王", "market": "深市主板",
+      "tier": "优先",
+      "logic": "子公司 UPChemical 是 SK 海力士 HBM 前驱体核心供应商，全球市占率 15%。技术覆盖 12 层堆叠。",
+      "archetype": ["①材料垄断", "②单源卡脖子", "④普适BOM", "⑧巨头依赖"],
+      "triggers": "等回调至 110 以下或横盘缩量后重新评估",
+      "metrics": {"price": 132.99, "change_pct": -1.35, "total_mv": 633, "pe_ttm": 62.9, "turnover": 20.8}
+    },
+    {
+      "code": "600584", "name": "长电科技", "sector": "先进封装龙头", "market": "沪市主板",
+      "tier": "优先",
+      "logic": "SK 海力士 HBM3E 独家封测伙伴，XDFOI 平台支持 8 层堆叠良率 98.5%。",
+      "archetype": ["④普适BOM", "⑧巨头依赖"],
+      "triggers": "当前区间可观察，放量突破 75 确认",
+      "metrics": {"price": 68.92, "change_pct": -4.21, "total_mv": 1233, "pe_ttm": 74.6, "turnover": 10.4}
+    },
+    {
+      "code": "603283", "name": "赛腾股份", "sector": "HBM 检测独苗", "market": "沪市主板",
+      "tier": "优先",
+      "logic": "国内唯一直接向三星、SK 海力士 HBM 产线供应检测设备的企业，检测精度 0.1μm。",
+      "archetype": ["②单源", "⑥设备瓶颈", "⑦前机构"],
+      "triggers": "市值 179 亿小票、PE 35 倍合理、6 月区间低，等放量突破确认",
+      "metrics": {"price": 50.90, "change_pct": -0.06, "total_mv": 179, "pe_ttm": 35.3, "turnover": 13.6}
+    },
+    {
+      "code": "600667", "name": "太极实业", "sector": "海力士合资", "market": "沪市主板",
+      "tier": "观察",
+      "logic": "与 SK 海力士合资的无锡海太半导体是 HBM 相关封测产能关键节点。",
+      "archetype": ["⑦前机构", "⑧巨头依赖"],
+      "triggers": "连续涨停后高位放量回调，等回到 13 以下再看",
+      "metrics": {"price": 16.42, "change_pct": -6.23, "total_mv": 343, "pe_ttm": 74.8, "turnover": 20.0}
+    },
+    {
+      "code": "002156", "name": "通富微电", "sector": "AMD 封装链", "market": "深市主板",
+      "tier": "观察",
+      "logic": "AMD MI300X HBM3 主力封测，2.5D/3D 封装量产良率超 95%。",
+      "archetype": ["④普适BOM", "⑧巨头依赖"],
+      "triggers": "等回调至 50 以下或放量突破前高 62 确认",
+      "metrics": {"price": 57.22, "change_pct": -4.78, "total_mv": 868, "pe_ttm": 60.0, "turnover": 9.6}
+    },
+    {
+      "code": "002371", "name": "北方华创", "sector": "半导体设备总龙头", "market": "深市主板",
+      "tier": "观察",
+      "logic": "TSV 刻蚀设备深度超 100μm、PECVD 薄膜沉积等全流程设备支持 HBM 制造。",
+      "archetype": ["④普适BOM", "⑥设备瓶颈"],
+      "triggers": "大市值机构票，不适合排板逻辑。等大盘系统性回调再考虑中线配置",
+      "metrics": {"price": 667.19, "change_pct": 4.66, "total_mv": 4836, "pe_ttm": 86.7, "turnover": 2.1}
+    },
+    {
+      "code": "002436", "name": "兴森科技", "sector": "ABF 载板", "market": "深市主板",
+      "tier": "观察",
+      "logic": "国内 ABF 载板国产化核心标的，产品适配 HBM 与 GPU 互联。",
+      "archetype": ["①材料垄断", "⑦前机构"],
+      "triggers": "PE 445 倍太贵，必须等业绩兑现或大幅回调才考虑",
+      "metrics": {"price": 37.80, "change_pct": 2.86, "total_mv": 642, "pe_ttm": 445, "turnover": 12.5}
+    }
+  ],
+  "gates": [
+    {
+      "name": "🔒 真瓶颈",
+      "cases": [
+        {"candidate": "雅克科技", "result": "pass", "comment": "前驱体是 HBM 制造过程中的消耗材料，每片晶圆都要用，SK 海力士核心供应商关系短期无法替代。"},
+        {"candidate": "赛腾股份", "result": "half", "comment": "检测设备 0.1μm 精度要求高，但市场份额尚小，取决于能否持续导入三星/海力士产线。"},
+        {"candidate": "长电/通富", "result": "half", "comment": "先进封装是瓶颈但可替代性较高（台积电 CoWoS 也能做）。"}
+      ]
+    },
+    {
+      "name": "👁️ 前机构",
+      "cases": [
+        {"candidate": "赛腾股份", "result": "pass", "comment": "市值仅 179 亿，卖方覆盖少，散户认知度低——经典的前机构标的。"},
+        {"candidate": "太极实业", "result": "pass", "comment": "343 亿市值，海力士合资故事未被充分定价。"},
+        {"candidate": "北方华创", "result": "fail", "comment": "市值 4836 亿，机构重仓，卖方全覆盖——不需要'发现'。"}
+      ]
+    },
+    {
+      "name": "💰 便宜+去风险",
+      "cases": [
+        {"candidate": "赛腾股份", "result": "half", "comment": "PE 35 倍合理，距 6 月高点 -30%，区间位置仅 33%——估值不贵、位置舒服。"},
+        {"candidate": "雅克科技", "result": "fail", "comment": "1 月涨 41%，距高点仅 -8%，已经不便宜。但'贵'是瓶颈股的常态。"},
+        {"candidate": "长电科技", "result": "half", "comment": "距高点 -27%，回调充分，basing 阶段。"}
+      ]
+    }
+  ],
+  "entries": [
+    {"candidate": "雅克科技", "mode": "A 主题瓶颈长线", "stage": "extended", "entry": "等回调至 110 以下或横盘缩量", "target": "150-180（3-6 月）"},
+    {"candidate": "长电科技", "mode": "A 主题瓶颈长线", "stage": "basing", "entry": "当前区间可观察，放量突破 75 确认", "target": "85-100（3-6 月）"},
+    {"candidate": "赛腾股份", "mode": "A 主题瓶颈长线", "stage": "early-mid", "entry": "⭐ 最优入场标的", "target": "65-75（3-6 月）"},
+    {"candidate": "太极实业", "mode": "A 主题瓶颈长线", "stage": "extended", "entry": "等回到 13 以下", "target": "20-22（3-6 月）"},
+    {"candidate": "通富微电", "mode": "A 主题瓶颈长线", "stage": "basing", "entry": "等放量突破 62 确认", "target": "70-80（3-6 月）"},
+    {"candidate": "北方华创", "mode": "B 波段超跌", "stage": "extended", "entry": "大票不适合排板逻辑，等系统性回调", "target": "720-750"},
+    {"candidate": "兴森科技", "mode": "A 主题瓶颈长线", "stage": "extended", "entry": "PE 445 倍太贵，等业绩兑现", "target": "不设目标"}
+  ],
+  "conclusion": {
+    "oneliner": "HBM 方向 A 股最核心受益标的聚焦三线：材料（雅克科技前驱体）、封装（长电/通富/太极）、设备（赛腾检测+北方华创 TSV 刻蚀），其中雅克科技是唯一真瓶颈。",
+    "priority_list": [
+      {"rank": 1, "code": "603283", "name": "赛腾股份", "reason": "HBM 检测独苗+PE 合理+位置低", "badge": "⭐ 最优入场标的"},
+      {"rank": 2, "code": "600584", "name": "长电科技", "reason": "封测龙头+回调充分+basing", "badge": "观察突破确认"},
+      {"rank": 3, "code": "002409", "name": "雅克科技", "reason": "唯一真瓶颈但已拉升", "badge": "等回调"},
+      {"rank": 4, "code": "002156", "name": "通富微电", "reason": "AMD 封装链+basing", "badge": "等突破确认"},
+      {"rank": 5, "code": "600667", "name": "太极实业", "reason": "海力士合资+连续涨停后回调", "badge": "风险高"}
+    ]
+  },
+  "disclaimer": "本报告仅供研究教育参考，不构成任何投资建议。所有价格数据来自 2026-06-12 通达信收盘价，可能滞后。市场有风险，投资需谨慎。HBM 主题为高 beta 赛道，波动剧烈。"
+}

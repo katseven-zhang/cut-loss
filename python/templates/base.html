@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title} — 股票研究自动化</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fff;
+  --card: #fafbfc;
+  --border: #e5e7eb;
+  --text: #1a1a2e;
+  --text2: #6b7280;
+  --text3: #9ca3af;
+  --red: #dc2626;
+  --red-bg: #fef2f2;
+  --red-border: #fecaca;
+  --green: #16a34a;
+  --green-bg: #f0fdf4;
+  --green-border: #bbf7d0;
+  --amber: #d97706;
+  --amber-bg: #fffbeb;
+  --amber-border: #fde68a;
+  --blue: #2563eb;
+  --blue-bg: #eff6ff;
+  --blue-border: #bfdbfe;
+  --purple: #7c3aed;
+  --purple-bg: #f5f3ff;
+  --gray-bg: #f3f4f6;
+  --tag-bg: #f0f9ff;
+  --tag-border: #bae6fd;
+  --up: #dc2626;     /* A股惯例：涨=红 */
+  --down: #16a34a;   /* 跌=绿 */
+  --shadow: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.04);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg); color:var(--text);
+  max-width:1200px; margin:0 auto; padding:24px;
+  line-height:1.6; font-size:14px;
+}
+.header {
+  border-bottom:3px solid var(--text);
+  padding-bottom:16px; margin-bottom:24px;
+}
+.header h1 { font-size:26px; font-weight:700; margin-bottom:6px; }
+.header .sub { color:var(--text2); font-size:13px; }
+.header .meta { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+.header .meta span {
+  background:var(--gray-bg); padding:2px 10px;
+  border-radius:6px; font-size:12px; color:var(--text2);
+}
+.verdict {
+  background:linear-gradient(135deg,#1e293b,#334155);
+  color:#fff; border-radius:12px;
+  padding:20px 24px; margin-bottom:20px;
+}
+.verdict h2 { font-size:16px; font-weight:600; margin-bottom:8px; color:#fbbf24; }
+.verdict p { font-size:14px; line-height:1.7; }
+section { margin-bottom:24px; }
+section h2 {
+  font-size:18px; font-weight:700;
+  margin-bottom:12px; padding-bottom:6px;
+  border-bottom:2px solid var(--border);
+}
+section h3 { font-size:15px; font-weight:600; margin:12px 0 8px; color:var(--text); }
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:14px; margin:12px 0;
+}
+.card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:10px; padding:16px;
+  box-shadow:var(--shadow);
+}
+.card h4 { font-size:14px; font-weight:700; margin:0 0 4px; }
+.card .code { font-size:12px; color:var(--text2); margin-bottom:6px; }
+.card .price { font-size:18px; font-weight:700; }
+.card .price .change { font-size:13px; margin-left:6px; }
+.card .info { font-size:12px; color:var(--text2); margin-top:6px; }
+.card .up { color:var(--up); }
+.card .down { color:var(--down); }
+.card .tag {
+  display:inline-block; padding:2px 8px; border-radius:4px;
+  font-size:11px; font-weight:500;
+  margin-right:4px;
+}
+.tag-red { background:var(--red-bg); color:var(--red); border:1px solid var(--red-border); }
+.tag-green { background:var(--green-bg); color:var(--green); border:1px solid var(--green-border); }
+.tag-amber { background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-border); }
+.tag-blue { background:var(--blue-bg); color:var(--blue); border:1px solid var(--blue-border); }
+.tag-gray { background:var(--gray-bg); color:var(--text2); }
+table { width:100%; border-collapse:collapse; font-size:13px; margin:12px 0; }
+th { background:var(--gray-bg); text-align:left; padding:8px 10px; font-weight:600; border-bottom:2px solid #d1d5db; }
+td { padding:8px 10px; border-bottom:1px solid var(--border); }
+tr:hover td { background:#fafbfc; }
+td.up, td.change-up { color:var(--up); font-weight:600; }
+td.down, td.change-down { color:var(--down); font-weight:600; }
+.summary-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:12px; margin:12px 0;
+}
+.summary-box {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:8px; padding:12px 14px;
+}
+.summary-box .label { font-size:12px; color:var(--text2); margin-bottom:4px; }
+.summary-box .value { font-size:18px; font-weight:700; }
+.summary-box .value.up { color:var(--up); }
+.summary-box .value.down { color:var(--down); }
+.footer {
+  margin-top:32px; padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:12px; color:var(--text2);
+  text-align:center;
+}
+.disclaimer {
+  background:var(--amber-bg); border:1px solid var(--amber-border);
+  border-radius:8px; padding:12px 16px; margin:16px 0;
+  font-size:13px; color:#92400e;
+}
+@media(max-width:768px) {
+  body { padding:16px; }
+  .header h1 { font-size:22px; }
+  .cards { grid-template-columns:1fr; }
+  .summary-grid { grid-template-columns:repeat(2,1fr); }
+  table { font-size:12px; }
+  th, td { padding:6px 8px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>{title}</h1>
+  <div class="sub">{subtitle}</div>
+  <div class="meta">
+    <span>报告日期: {report_date}</span>
+    <span>生成时间: {generated_at}</span>
+    <span>数据源: ashare (东财/腾讯/新浪/搜狐)</span>
+    <span>工具: A股研究台 v2.0</span>
+  </div>
+</div>
+
+{=body}
+
+<div class="disclaimer">
+  ⚠️ <strong>免责声明</strong>：本报告由公开数据与规则自动生成，仅供研究教育参考，<strong>不构成任何投资建议</strong>。
+  所有数据来源为公开市场接口（东方财富/腾讯/新浪/搜狐），可能存在延迟、复权口径差异或不准确。市场有风险，投资需谨慎。A股 T+1 与涨跌停板有实际交易约束，务必控制仓位。
+</div>
+
+<div class="footer">
+  A股研究台 v2.0 · 数据来源公开接口 · 非投资建议
+</div>
+
+<script src="/static/report-actions.js" defer></script>
+</body>
+</html>

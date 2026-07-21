@@ -1,0 +1,35 @@
+# === 用户本地状态（绝不进仓库） ===
+config.yaml
+watchlist.json
+watchlist.json.bak
+watchlist.json.polluted.bak
+.trash/
+
+# === 运行时生成的报告和日志 ===
+reports/
+*.log
+*.pid
+
+# === 本地记忆/工作区元数据 ===
+.workbuddy/
+
+# === Python 缓存 ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# === 编辑器 / 系统临时文件 ===
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# === Windows 启动脚本运行时残留 ===
+*.tmp
+nul
+
+# === 根目录截图（用户的临时分析截图，不属于项目代码） ===
+/*.png

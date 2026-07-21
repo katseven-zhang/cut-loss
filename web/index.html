@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A股研究台</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ========== 侧边栏导航 ========== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">研</div>
+      <div>
+        <strong>A股研究台</strong>
+        <small id="today">--</small>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-title">工作台</div>
+        <button class="nav-item active" data-tab="overview">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>总览</span>
+        </button>
+        <button class="nav-item" data-tab="pool">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>股票池</span>
+          <span class="badge" id="navStockCount">0</span>
+        </button>
+        <button class="nav-item" data-tab="screener">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <span>选股筛选</span>
+        </button>
+        <button class="nav-item" data-tab="analysis">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>个股分析</span>
+        </button>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">输出</div>
+        <button class="nav-item" data-tab="reports">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>报告与任务</span>
+          <span class="badge" id="navReportCount">0</span>
+        </button>
+        <button class="nav-item" data-tab="diagnostics">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>系统校验</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="job-mini" id="globalJobButton" title="查看任务">
+        <span class="dot idle" id="globalJobDot"></span>
+        <span id="globalJobText">无运行任务</span>
+      </div>
+      <div class="ver-text">v2.1 · 本地运行</div>
+    </div>
+  </aside>
+
+  <!-- ========== 主内容区 ========== -->
+  <main class="main">
+
+    <!-- ===== 总览 ===== -->
+    <section class="tab-panel" id="tab-overview">
+      <div class="page-header">
+        <div>
+          <h1>总览</h1>
+        </div>
+        <div class="actions">
+          <button class="btn lg primary run-trigger" data-action="all">▶ 一键更新全部</button>
+        </div>
+      </div>
+
+      <!-- 指数行情条（新增） -->
+      <div class="index-strip" id="indexStrip">
+        <div class="index-item"><div class="name">上证指数</div><div class="price flat">--</div><div class="chg flat">--</div></div>
+        <div class="index-item"><div class="name">深证成指</div><div class="price flat">--</div><div class="chg flat">--</div></div>
+        <div class="index-item"><div class="name">创业板指</div><div class="price flat">--</div><div class="chg flat">--</div></div>
+        <div class="index-item"><div class="name">科创50</div><div class="price flat">--</div><div class="chg flat">--</div></div>
+        <div class="index-item"><div class="name">沪深300</div><div class="price flat">--</div><div class="chg flat">--</div></div>
+      </div>
+
+      <!-- 指标卡 -->
+      <div class="metric-grid">
+        <div class="metric-card" data-go="pool">
+          <div class="label">当前股票池</div>
+          <div class="value" id="stockCount">--</div>
+          <div class="foot">查看完整名单 →</div>
+        </div>
+        <div class="metric-card" data-go="pool">
+          <div class="label">板块分组</div>
+          <div class="value" id="sectorCount">--</div>
+          <div class="foot">查看分组明细 →</div>
+        </div>
+        <div class="metric-card" data-go="reports">
+          <div class="label">本地报告</div>
+          <div class="value" id="reportCount">--</div>
+          <div class="foot">查看文件和依据 →</div>
+        </div>
+        <div class="metric-card" data-go="diagnostics">
+          <div class="label">数据一致性</div>
+          <div class="value" id="integrityValue">--</div>
+          <div class="foot">查看校验 →</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h2>快速任务</h2></div>
+          <div class="card-body">
+            <div class="flex flex-wrap" style="gap:10px">
+              <button class="btn run-trigger" data-action="daily">盘后复盘</button>
+              <button class="btn run-trigger" data-action="sector">板块观察</button>
+              <button class="btn run-trigger" data-action="quant">全池筛选</button>
+              <button class="btn run-trigger" data-action="theme">HBM 静态资料</button>
+            </div>
+            <p class="muted small mt-2">任务执行过程在「报告与任务」实时可见，可随时停止。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>最近报告</h2>
+            <button class="btn ghost sm" data-go="reports">全部 →</button>
+          </div>
+          <div class="card-body flush">
+            <div id="recentReports"><div class="empty"><p>暂无报告</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 股票池 ===== -->
+    <section class="tab-panel hidden" id="tab-pool">
+      <div class="page-header">
+        <div>
+          <h1>股票池</h1>
+        </div>
+        <div class="actions">
+          <button class="btn danger" id="clearWatchlistButton">清空股票池</button>
+          <button class="btn" id="addSectorButton">+ 板块</button>
+          <button class="btn primary" id="addStockButton">+ 股票</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="flex" style="gap:14px;flex:1">
+            <div class="field" style="min-width:180px">
+              <select class="select" id="poolSectorFilter">
+                <option value="all">全部板块</option>
+              </select>
+            </div>
+            <div class="field" style="flex:1;max-width:320px">
+              <input class="input" id="poolSearch" type="search" placeholder="搜索名称、代码或标签">
+            </div>
+          </div>
+          <div class="flex">
+            <button class="btn sm" id="editSectorButton">编辑板块</button>
+            <button class="btn sm danger" id="deleteSectorButton">删除板块</button>
+          </div>
+        </div>
+        <div class="card-body flush">
+          <div class="table-wrap" style="max-height:560px;overflow-y:auto">
+            <table>
+              <thead><tr>
+                <th>代码</th><th>名称</th><th>板块</th><th>标签</th>
+                <th class="text-right" style="width:200px">操作</th>
+              </tr></thead>
+              <tbody id="poolRows"></tbody>
+            </table>
+          </div>
+          <div class="empty hidden" id="poolEmpty"><p>当前范围没有股票</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 选股筛选 ===== -->
+    <section class="tab-panel hidden" id="tab-screener">
+      <div class="page-header">
+        <div>
+          <h1>选股筛选</h1>
+          <div class="sub">勾选股票后运行三维条件筛选（技术 40 + 资金 35 + 估值 25）</div>
+        </div>
+        <div class="actions">
+          <span class="status-pill idle"><strong id="selectedCount">0</strong>&nbsp;已选</span>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-header">
+          <div class="flex" style="gap:14px;flex:1">
+            <div class="field" style="min-width:160px">
+              <select class="select" id="screenSector"><option value="all">全部板块</option></select>
+            </div>
+            <div class="field" style="flex:1;max-width:280px">
+              <input class="input" id="screenSearch" type="search" placeholder="名称或代码">
+            </div>
+            <button class="btn sm" id="selectVisibleButton">全选当前</button>
+            <button class="btn sm ghost" id="clearSelectionButton">清空</button>
+          </div>
+        </div>
+        <div class="card-body flush">
+          <div class="table-wrap" style="max-height:420px;overflow-y:auto">
+            <table>
+              <thead><tr>
+                <th style="width:44px"></th><th>代码</th><th>名称</th><th>板块</th><th>标签</th>
+              </tr></thead>
+              <tbody id="screenRows"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-header" style="border-top:1px solid var(--line);border-bottom:none">
+          <span class="muted small" id="selectionSummary">尚未选择股票</span>
+          <div class="flex">
+            <button class="btn" id="analyzeSelectedButton" disabled>分析单只</button>
+            <button class="btn primary run-trigger" id="runSelectionButton" disabled>▶ 运行筛选</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>全市场板块观察</h2>
+            <div class="sub">独立于自选股票池</div>
+          </div>
+          <div class="flex">
+            <select class="select" id="sectorType" style="width:150px">
+              <option value="industry">行业</option>
+              <option value="concept">概念</option>
+              <option value="both" selected>行业 + 概念</option>
+            </select>
+            <button class="btn run-trigger" id="runSectorButton">▶ 扫描板块</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 个股分析 ===== -->
+    <section class="tab-panel hidden" id="tab-analysis">
+      <div class="page-header">
+        <div>
+          <h1>个股分析</h1>
+          <div class="sub" id="analysisContext">输入 6 位代码开始深度分析</div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="field-row">
+            <div class="field" style="max-width:220px">
+              <label>股票代码</label>
+              <input class="input" id="analysisCode" list="poolCodes" inputmode="numeric" maxlength="8" placeholder="例如 600519">
+              <datalist id="poolCodes"></datalist>
+            </div>
+            <div class="field">
+              <label>分析档位</label>
+              <div class="flex" style="gap:0" role="radiogroup">
+                <label class="seg"><input type="radio" name="profile" value="conservative" checked><span>保守</span></label>
+                <label class="seg"><input type="radio" name="profile" value="balanced"><span>均衡</span></label>
+                <label class="seg"><input type="radio" name="profile" value="active"><span>积极</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label>&nbsp;</label>
+              <div class="flex">
+                <button class="btn" id="lookupAnalysisButton">查询行情</button>
+                <button class="btn primary run-trigger" id="runAnalysisButton">▶ 开始分析</button>
+              </div>
+            </div>
+          </div>
+          <div class="lookup-result hidden" id="analysisLookup"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>最近个股报告</h2></div>
+        <div class="card-body flush">
+          <div id="deepReports"><div class="empty"><p>暂无个股报告</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 报告与任务 ===== -->
+    <section class="tab-panel hidden" id="tab-reports">
+      <div class="page-header">
+        <div>
+          <h1>报告与任务</h1>
+          <div class="sub">实时任务状态和本地报告文件</div>
+        </div>
+      </div>
+
+      <!-- 当前任务 -->
+      <div class="card mb-3">
+        <div class="card-header">
+          <div class="flex">
+            <span class="status-pill idle" id="jobStatus">未运行</span>
+            <strong id="jobStep">等待任务</strong>
+          </div>
+          <button class="btn danger sm" id="cancelJob" disabled>■ 停止任务</button>
+        </div>
+        <div class="card-body">
+          <div class="progress mb-2"><div class="progress-bar" id="progressBar"></div></div>
+          <div class="flex-between small muted mb-2">
+            <span id="jobProgress">0%</span>
+            <span id="jobElapsed">--</span>
+          </div>
+          <div class="log-view" id="jobLog">等待任务</div>
+        </div>
+      </div>
+
+      <!-- 报告列表 -->
+      <div class="card">
+        <div class="card-header">
+          <h2>报告文件</h2>
+          <div class="flex" style="gap:10px">
+            <input class="input" id="reportSearch" type="search" placeholder="筛选报告名称或日期" style="width:240px">
+            <span class="muted small" id="reportSummary">0 个文件</span>
+          </div>
+        </div>
+        <div class="card-body flush">
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th>日期</th><th>报告</th><th>依据/性质</th><th>更新时间</th><th class="num">大小</th><th class="text-right" style="width:70px">操作</th>
+              </tr></thead>
+              <tbody id="reportRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 系统校验 ===== -->
+    <section class="tab-panel hidden" id="tab-diagnostics">
+      <div class="page-header">
+        <div>
+          <h1>系统校验</h1>
+          <div class="sub" id="diagnosticTime">尚未校验</div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="refreshDiagnosticsButton">重新校验</button>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-header"><h2>环境检查</h2></div>
+        <div class="card-body flush">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:180px">检查项</th><th style="width:90px">状态</th><th>详情</th></tr></thead>
+              <tbody id="diagnosticChecks"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h2>股票池问题</h2></div>
+        <div class="card-body">
+          <div id="validationIssues"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ========== 对话框 ========== -->
+<dialog id="sectorDialog">
+  <form method="dialog" id="sectorForm">
+    <div class="dialog-head">
+      <h3 id="sectorDialogTitle">新增板块</h3>
+      <button type="button" class="dialog-close" data-close="sectorDialog">×</button>
+    </div>
+    <div class="dialog-body">
+      <input type="hidden" id="sectorOriginalName">
+      <div class="field">
+        <label>板块名称</label>
+        <input class="input" id="sectorName" maxlength="30" required>
+      </div>
+      <div class="field">
+        <label>说明</label>
+        <input class="input" id="sectorDescription" maxlength="80">
+      </div>
+      <div class="form-error" id="sectorError"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" data-close="sectorDialog">取消</button>
+      <button type="submit" class="btn primary">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="stockDialog">
+  <form method="dialog" id="stockForm">
+    <div class="dialog-head">
+      <h3 id="stockDialogTitle">新增股票</h3>
+      <button type="button" class="dialog-close" data-close="stockDialog">×</button>
+    </div>
+    <div class="dialog-body">
+      <input type="hidden" id="stockOriginalCode">
+      <div class="field">
+        <label>股票代码</label>
+        <div class="flex">
+          <input class="input" id="stockCode" inputmode="numeric" maxlength="8" required>
+          <button type="button" class="btn" id="lookupStockButton">查询</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>股票名称</label>
+        <input class="input" id="stockName" maxlength="30" required>
+      </div>
+      <div class="field">
+        <label>所属板块</label>
+        <select class="select" id="stockSector" required></select>
+      </div>
+      <div class="field">
+        <label>标签</label>
+        <input class="input" id="stockTag" maxlength="60" placeholder="可选">
+      </div>
+      <div class="form-error" id="stockError"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" data-close="stockDialog">取消</button>
+      <button type="submit" class="btn primary">保存</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="deleteSectorDialog">
+  <form method="dialog" id="deleteSectorForm">
+    <div class="dialog-head">
+      <h3>删除板块</h3>
+      <button type="button" class="dialog-close" data-close="deleteSectorDialog">×</button>
+    </div>
+    <div class="dialog-body">
+      <p id="deleteSectorMessage"></p>
+      <div class="field">
+        <label>股票迁移到</label>
+        <select class="select" id="moveTargetSector"></select>
+      </div>
+      <div class="form-error" id="deleteSectorError"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" data-close="deleteSectorDialog">取消</button>
+      <button type="submit" class="btn danger" id="confirmDeleteSectorButton">确认删除</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="clearWatchlistDialog">
+  <form method="dialog" id="clearWatchlistForm">
+    <div class="dialog-head">
+      <h3>清空股票池</h3>
+      <button type="button" class="dialog-close" data-close="clearWatchlistDialog">×</button>
+    </div>
+    <div class="dialog-body">
+      <p id="clearWatchlistMessage"></p>
+      <p class="muted small">历史报告不会删除；当前名单会先备份到 watchlist.json.bak。</p>
+      <div class="form-error" id="clearWatchlistError"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" data-close="clearWatchlistDialog">取消</button>
+      <button type="submit" class="btn danger" id="confirmClearWatchlistButton">确认清空</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<style>
+/* 档位选择器（配合新样式） */
+.seg { position: relative; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 38px; padding: 7px 18px;
+  background: var(--card); border: 1px solid var(--line-2);
+  color: var(--muted); font-size: 13px; cursor: pointer;
+  transition: all 0.15s;
+}
+.seg:first-child span { border-radius: var(--r-sm) 0 0 var(--r-sm); }
+.seg:last-child span { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.seg + .seg span { border-left: 0; }
+.seg input:checked + span {
+  background: var(--brand); border-color: var(--brand); color: #fff;
+  position: relative; z-index: 1;
+}
+.lookup-result {
+  margin-top: 14px; padding: 12px 14px;
+  background: var(--info-bg); border: 1px solid var(--up-border);
+  border-radius: var(--r-sm); font-size: 13px;
+}
+/* 最近报告紧凑列表 */
+.compact-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 18px; border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.compact-item:last-child { border-bottom: none; }
+.compact-item .date { color: var(--muted); font-size: 12px; min-width: 88px; }
+.compact-item a { flex: 1; font-weight: 500; }
+.compact-item .size { color: var(--muted-2); font-size: 12px; }
+</style>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
